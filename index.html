@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="StoryLens Visuals — Premium event and birthday photographer in Bangalore. Studio-quality Photoshop edits delivered in 48 hours. Book your shoot today." />
+  <meta name="keywords" content="event photographer Bangalore, birthday photographer Bangalore, party photographer Bangalore, corporate event photographer, baby shower photographer Bangalore, StoryLens Visuals" />
+  <meta property="og:title" content="StoryLens Visuals | Event Photographer Bangalore" />
+  <meta property="og:description" content="Studio-quality edits. 48-hour delivery. Covering birthdays, house warmings, corporate events & more across Bangalore." />
+  <meta property="og:type" content="website" />
+  <title>StoryLens Visuals | Event Photographer Bangalore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #080808;
+      --black-soft: #111111;
+      --black-card: #141414;
+      --gold: #b49448;
+      --gold-light: #d4af6a;
+      --gold-dim: rgba(180,148,72,0.15);
+      --cream: #f0ead6;
+      --cream-dim: rgba(240,234,214,0.55);
+      --cream-faint: rgba(240,234,214,0.25);
+      --white: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      background: rgba(8,8,8,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(180,148,72,0.12);
+      transition: padding 0.3s ease;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--gold);
+      padding: 10px 24px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-cta:hover { background: var(--gold-light); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 40px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Cinematic radial glow */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 600px;
+      background: radial-gradient(ellipse, rgba(180,148,72,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Bottom fade */
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 200px;
+      background: linear-gradient(transparent, var(--black));
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(56px, 9vw, 110px);
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -1px;
+      color: var(--cream);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.4s forwards;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      color: var(--cream-dim);
+      max-width: 460px;
+      margin: 0 auto 48px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.6s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.8s forwards;
+    }
+
+    .btn-primary {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--gold);
+      padding: 16px 36px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    .btn-secondary {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      border: 1px solid rgba(240,234,214,0.2);
+      padding: 16px 36px;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ===== TICKER ===== */
+    .ticker-wrap {
+      background: var(--gold);
+      padding: 12px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker {
+      display: inline-flex;
+      animation: ticker 20s linear infinite;
+    }
+
+    .ticker-item {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--black);
+      padding: 0 32px;
+    }
+
+    .ticker-sep {
+      color: rgba(8,8,8,0.4);
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ===== SECTION BASE ===== */
+    section {
+      padding: 100px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    .section-body {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--cream-dim);
+      max-width: 560px;
+    }
+
+    .gold-rule {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 32px;
+    }
+
+    /* ===== ABOUT ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(180,148,72,0.15);
+      margin-top: 48px;
+    }
+
+    .stat {
+      background: var(--black-card);
+      padding: 28px 24px;
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cream-faint);
+      margin-top: 6px;
+      display: block;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-frame {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--black-card);
+      border: 1px solid rgba(180,148,72,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Lens bokeh animation — the signature element */
+    .bokeh-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(180,148,72,0.3);
+      animation: breathe 4s ease-in-out infinite;
+    }
+
+    .bokeh-ring:nth-child(1) { width: 200px; height: 200px; animation-delay: 0s; }
+    .bokeh-ring:nth-child(2) { width: 320px; height: 320px; animation-delay: 0.5s; border-color: rgba(180,148,72,0.15); }
+    .bokeh-ring:nth-child(3) { width: 440px; height: 440px; animation-delay: 1s; border-color: rgba(180,148,72,0.08); }
+
+    .bokeh-center {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(180,148,72,0.6), rgba(180,148,72,0.1));
+      position: absolute;
+      animation: breathe 4s ease-in-out infinite;
+    }
+
+    .bokeh-label {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .about-frame-corner {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-color: var(--gold);
+      border-style: solid;
+    }
+    .about-frame-corner.tl { top: 16px; left: 16px; border-width: 1px 0 0 1px; }
+    .about-frame-corner.tr { top: 16px; right: 16px; border-width: 1px 1px 0 0; }
+    .about-frame-corner.bl { bottom: 16px; left: 16px; border-width: 0 0 1px 1px; }
+    .about-frame-corner.br { bottom: 16px; right: 16px; border-width: 0 1px 1px 0; }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+
+    /* ===== EVENTS COVERED ===== */
+    .events-section {
+      background: var(--black-soft);
+      max-width: 100%;
+      padding: 100px 60px;
+    }
+
+    .events-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(180,148,72,0.12);
+      margin-top: 56px;
+    }
+
+    .event-card {
+      background: var(--black-soft);
+      padding: 40px 32px;
+      transition: background 0.3s;
+      cursor: default;
+    }
+
+    .event-card:hover { background: var(--black-card); }
+
+    .event-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .event-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+
+    .event-desc {
+      font-size: 12px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--cream-faint);
+    }
+
+    /* ===== PACKAGES ===== */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(180,148,72,0.12);
+      margin-top: 56px;
+    }
+
+    .package-card {
+      background: var(--black-card);
+      padding: 48px 36px;
+      position: relative;
+      transition: background 0.3s;
+    }
+
+    .package-card:hover { background: #1a1a1a; }
+
+    .package-card.featured {
+      background: linear-gradient(160deg, #1a1507 0%, var(--black-card) 100%);
+      border-top: 2px solid var(--gold);
+    }
+
+    .package-badge {
+      position: absolute;
+      top: -1px;
+      right: 28px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: var(--black);
+      padding: 5px 14px;
+    }
+
+    .package-tier {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .package-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    .package-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 28px;
+    }
+
+    .package-price sup {
+      font-size: 20px;
+      font-weight: 300;
+      vertical-align: super;
+    }
+
+    .package-divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(180,148,72,0.15);
+      margin-bottom: 28px;
+    }
+
+    .package-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .package-features li {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--cream-dim);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .package-features li::before {
+      content: '—';
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .package-cta {
+      display: block;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 14px 24px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .package-cta.outline {
+      border: 1px solid rgba(180,148,72,0.3);
+      color: var(--cream-dim);
+    }
+
+    .package-cta.outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .package-cta.filled {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .package-cta.filled:hover { background: var(--gold-light); }
+
+    /* ===== PROCESS ===== */
+    .process-section {
+      background: var(--black-soft);
+      max-width: 100%;
+      padding: 100px 60px;
+    }
+
+    .process-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 56px;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .process-step {
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .step-num {
+      width: 56px;
+      height: 56px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--gold);
+      margin: 0 auto 24px;
+      background: var(--black-soft);
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+
+    .step-desc {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--cream-faint);
+      line-height: 1.7;
+    }
+
+    /* ===== PROMISE BAND ===== */
+    .promise-band {
+      background: var(--gold);
+      padding: 56px 60px;
+    }
+
+    .promise-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(8,8,8,0.15);
+    }
+
+    .promise-item {
+      background: var(--gold);
+      padding: 36px 40px;
+      text-align: center;
+    }
+
+    .promise-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px;
+      font-weight: 700;
+      color: var(--black);
+      line-height: 1;
+      display: block;
+    }
+
+    .promise-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(8,8,8,0.6);
+      margin-top: 6px;
+      display: block;
+    }
+
+    /* ===== CTA SECTION ===== */
+    .cta-section {
+      text-align: center;
+      padding: 120px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(180,148,72,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+
+    .cta-headline em { font-style: italic; color: var(--gold); }
+
+    .cta-sub {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--cream-dim);
+      margin-bottom: 48px;
+      letter-spacing: 1px;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .cta-note {
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      color: var(--cream-faint);
+      margin-top: 20px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid rgba(180,148,72,0.12);
+      padding: 48px 60px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+    }
+
+    .footer-brand span { color: var(--gold); }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cream-faint);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 11px;
+      font-weight: 300;
+      color: rgba(240,234,214,0.2);
+      letter-spacing: 1px;
+    }
+
+    /* ===== FLOATING WHATSAPP ===== */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      z-index: 999;
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: waPulse 3s ease-in-out infinite;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 28px rgba(37,211,102,0.6);
+      animation: none;
+    }
+
+    .wa-float svg { width: 30px; height: 30px; fill: white; }
+
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 4px 32px rgba(37,211,102,0.7), 0 0 0 8px rgba(37,211,102,0.08); }
+    }
+
+    /* ===== SOCIAL ICONS ===== */
+    .social-links {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .social-link {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(180,148,72,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .social-link:hover {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .social-link svg { width: 16px; height: 16px; fill: var(--cream-dim); transition: fill 0.2s; }
+    .social-link:hover svg { fill: var(--gold); }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== MOBILE ===== */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--cream);
+      transition: all 0.3s;
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+
+      .hero { padding: 100px 24px 60px; }
+
+      section { padding: 72px 24px; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-visual { display: none; }
+
+      .events-grid { grid-template-columns: 1fr 1fr; }
+      .packages-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .process-steps::before { display: none; }
+      .promise-inner { grid-template-columns: 1fr; }
+
+      .events-section, .process-section { padding: 72px 24px; }
+      .promise-band { padding: 48px 24px; }
+      .cta-section { padding: 80px 24px; }
+      footer { padding: 40px 24px; }
+
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 20px; }
+    }
+
+    @media (max-width: 600px) {
+      .events-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#"><Story>Story</Story><span>Lens</span> Visuals</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#process">How It Works</a></li>
+    </ul>
+    <a class="nav-cta" href="https://wa.me/919535693961?text=Hi!%20I%27d%20like%20to%20book%20a%20shoot%20with%20StoryLens%20Visuals." target="_blank" rel="noopener">Book Now</a>
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" style="max-width:100%; padding-left:40px; padding-right:40px;">
+    <p class="hero-eyebrow">Event Photography · Bangalore</p>
+    <h1 class="hero-headline">
+      Every moment<br>deserves to be<br><em>remembered.</em>
+    </h1>
+    <p class="hero-sub">Studio-quality Photoshop editing. 48-hour delivery. Covering birthdays, house warmings, corporate events &amp; more across Bangalore.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://wa.me/919535693961?text=Hi!%20I%27d%20like%20to%20book%20a%20shoot%20with%20StoryLens%20Visuals." target="_blank" rel="noopener">Book Your Shoot</a>
+      <a class="btn-secondary" href="#packages">View Packages</a>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker">
+      <span class="ticker-item">Birthdays <span class="ticker-sep">·</span></span>
+      <span class="ticker-item">House Warmings <span class="ticker-sep">·</span></span>
+      <span class="ticker-item">Corporate Events <span class="ticker-sep">·</span></span>
+      <span class="ticker-item">Baby Showers <span class="ticker-sep">·</span></span>
+      <span class="ticker-item">Naming Ceremonies <span class="ticker-sep">·</span></span>
+      <span class="ticker-item">Farewell Parties <span class="ticker-sep">·</span></span>
+      <span class="ticker-item">48-Hour Delivery <span class="ticker-sep">·</span></span>
+      <span class="ticker-item">Photoshop Retouched <span class="ticker-sep">·</span></span>
+      <span class="ticker-item">Bangalore <span class="ticker-sep">·</span></span>
+      <!-- Duplicate for seamless loop -->
+      <span class="ticker-item">Birthdays <span class="ticker-sep">·</span></span>
+      <span class="ticker-item">House Warmings <span class="ticker-sep">·</span></span>
+      <span class="ticker-item">Corporate Events <span class="ticker-sep">·</span></span>
+      <span class="ticker-item">Baby Showers <span class="ticker-sep">·</span></span>
+      <span class="ticker-item">Naming Ceremonies <span class="ticker-sep">·</span></span>
+      <span class="ticker-item">Farewell Parties <span class="ticker-sep">·</span></span>
+      <span class="ticker-item">48-Hour Delivery <span class="ticker-sep">·</span></span>
+      <span class="ticker-item">Photoshop Retouched <span class="ticker-sep">·</span></span>
+      <span class="ticker-item">Bangalore <span class="ticker-sep">·</span></span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" style="max-width:1200px;">
+    <div class="about-grid">
+      <div class="reveal">
+        <span class="section-label">Who We Are</span>
+        <div class="gold-rule"></div>
+        <h2 class="section-title">Not just photos.<br><em>Your story,</em> told well.</h2>
+        <p class="section-body">StoryLens Visuals is a Bangalore-based event photography studio built on one promise: every image we deliver is edited with precision, not a filter preset. We bring a Photoshop-level finishing touch to every shot — skin retouching, colour grading, background cleanup — so your memories look exactly as beautiful as they felt.</p>
+        <p class="section-body" style="margin-top:16px;">We cover events across all of Bangalore, arrive on time, and deliver your edited gallery within 48 hours. No waiting two weeks to see your own moments.</p>
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-num">48h</span>
+            <span class="stat-label">Delivery Guarantee</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Photoshop Edited</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">6+</span>
+            <span class="stat-label">Event Types Covered</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">BLR</span>
+            <span class="stat-label">All of Bangalore</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual reveal">
+        <div class="about-frame">
+          <div class="bokeh-ring"></div>
+          <div class="bokeh-ring"></div>
+          <div class="bokeh-ring"></div>
+          <div class="bokeh-center"></div>
+          <div class="bokeh-label">Capturing Light. Crafting Memory.</div>
+          <div class="about-frame-corner tl"></div>
+          <div class="about-frame-corner tr"></div>
+          <div class="about-frame-corner bl"></div>
+          <div class="about-frame-corner br"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <div class="events-section" id="events">
+    <div class="events-inner">
+      <div class="reveal">
+        <span class="section-label">What We Cover</span>
+        <div class="gold-rule"></div>
+        <h2 class="section-title">Every celebration.<br><em>Every milestone.</em></h2>
+      </div>
+      <div class="events-grid reveal">
+        <div class="event-card">
+          <span class="event-icon">🎂</span>
+          <div class="event-name">Birthdays</div>
+          <p class="event-desc">From intimate 1st birthdays to milestone 30ths — we capture the joy, the cake, and everything between.</p>
+        </div>
+        <div class="event-card">
+          <span class="event-icon">🏠</span>
+          <div class="event-name">House Warmings</div>
+          <p class="event-desc">Your new home, your new chapter. Beautifully documented for years to come.</p>
+        </div>
+        <div class="event-card">
+          <span class="event-icon">💼</span>
+          <div class="event-name">Corporate Events</div>
+          <p class="event-desc">Team offsites, product launches, office parties — professional photography that reflects your brand.</p>
+        </div>
+        <div class="event-card">
+          <span class="event-icon">👶</span>
+          <div class="event-name">Baby Showers</div>
+          <p class="event-desc">Soft, warm, and full of anticipation — we know how to capture the magic before the little one arrives.</p>
+        </div>
+        <div class="event-card">
+          <span class="event-icon">🌸</span>
+          <div class="event-name">Naming Ceremonies</div>
+          <p class="event-desc">A baby's first celebration, preserved forever with the detail and care it deserves.</p>
+        </div>
+        <div class="event-card">
+          <span class="event-icon">🥂</span>
+          <div class="event-name">Farewell Parties</div>
+          <p class="event-desc">College send-offs, alumni meets, team farewells — the memories you'll want to revisit again and again.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PACKAGES -->
+  <section id="packages" style="max-width:1200px;">
+    <div class="reveal">
+      <span class="section-label">Pricing</span>
+      <div class="gold-rule"></div>
+      <h2 class="section-title">Simple packages.<br><em>No hidden charges.</em></h2>
+      <p class="section-body" style="margin-bottom:0;">50% advance to confirm your booking. Balance on the day of the shoot. All packages include Photoshop-edited photos delivered via Google Drive.</p>
+    </div>
+    <div class="packages-grid reveal">
+
+      <!-- Spark -->
+      <div class="package-card">
+        <div class="package-tier">Spark</div>
+        <div class="package-name">Essentials</div>
+        <div class="package-price"><sup>₹</sup>7,500</div>
+        <div class="package-divider"></div>
+        <ul class="package-features">
+          <li>2 hours of coverage</li>
+          <li>40 professionally edited photos</li>
+          <li>Photoshop retouching on every shot</li>
+          <li>Google Drive delivery in 48 hours</li>
+          <li>All of Bangalore covered</li>
+        </ul>
+        <a class="package-cta outline" href="https://wa.me/919535693961?text=Hi!%20I%27d%20like%20to%20book%20the%20Spark%20package%20with%20StoryLens%20Visuals." target="_blank" rel="noopener">Book Spark</a>
+      </div>
+
+      <!-- Story (featured) -->
+      <div class="package-card featured">
+        <div class="package-badge">Most Popular</div>
+        <div class="package-tier">Story</div>
+        <div class="package-name">Full Coverage</div>
+        <div class="package-price"><sup>₹</sup>12,000</div>
+        <div class="package-divider"></div>
+        <ul class="package-features">
+          <li>3 hours of coverage</li>
+          <li>80 professionally edited photos</li>
+          <li>1 signature hero composite edit</li>
+          <li>Photoshop retouching on every shot</li>
+          <li>Google Drive delivery in 48 hours</li>
+          <li>All of Bangalore covered</li>
+        </ul>
+        <a class="package-cta filled" href="https://wa.me/919535693961?text=Hi!%20I%27d%20like%20to%20book%20the%20Story%20package%20with%20StoryLens%20Visuals." target="_blank" rel="noopener">Book Story</a>
+      </div>
+
+      <!-- Full Frame -->
+      <div class="package-card">
+        <div class="package-tier">Full Frame</div>
+        <div class="package-name">Premium</div>
+        <div class="package-price"><sup>₹</sup>18,500</div>
+        <div class="package-divider"></div>
+        <ul class="package-features">
+          <li>5 hours of coverage</li>
+          <li>150 professionally edited photos</li>
+          <li>Short highlight reel clips</li>
+          <li>Photoshop retouching on every shot</li>
+          <li>Google Drive delivery in 48 hours</li>
+          <li>All of Bangalore covered</li>
+        </ul>
+        <a class="package-cta outline" href="https://wa.me/919535693961?text=Hi!%20I%27d%20like%20to%20book%20the%20Full%20Frame%20package%20with%20StoryLens%20Visuals." target="_blank" rel="noopener">Book Full Frame</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROMISE BAND -->
+  <div class="promise-band">
+    <div class="promise-inner">
+      <div class="promise-item">
+        <span class="promise-num">48h</span>
+        <span class="promise-label">Edited Photos Delivered</span>
+      </div>
+      <div class="promise-item">
+        <span class="promise-num">100%</span>
+        <span class="promise-label">Photoshop Retouched</span>
+      </div>
+      <div class="promise-item">
+        <span class="promise-num">0</span>
+        <span class="promise-label">Hidden Charges</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCESS -->
+  <div class="process-section" id="process">
+    <div class="process-inner">
+      <div class="reveal">
+        <span class="section-label">How It Works</span>
+        <div class="gold-rule"></div>
+        <h2 class="section-title">From DM to<br><em>delivered gallery</em> — 4 steps.</h2>
+      </div>
+      <div class="process-steps reveal">
+        <div class="process-step">
+          <div class="step-num">1</div>
+          <div class="step-title">You Reach Out</div>
+          <p class="step-desc">Drop a WhatsApp message with your event date and type. We respond within 2 hours.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">2</div>
+          <div class="step-title">We Confirm</div>
+          <p class="step-desc">Choose your package, pay 50% advance, and your spot is locked in. Simple.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">3</div>
+          <div class="step-title">We Shoot</div>
+          <p class="step-desc">We arrive on time, capture every moment, and leave with a full gallery of raw shots.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">4</div>
+          <div class="step-title">You Receive</div>
+          <p class="step-desc">Within 48 hours, your Photoshop-edited gallery lands in your inbox via Google Drive.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-section" style="max-width:100%;">
+    <div class="reveal">
+      <h2 class="cta-headline">Ready to book your<br><em>shoot?</em></h2>
+      <p class="cta-sub">WhatsApp us — we respond within 2 hours.</p>
+      <div class="cta-actions">
+        <a class="btn-primary" href="https://wa.me/919535693961?text=Hi!%20I%27d%20like%20to%20book%20a%20shoot%20with%20StoryLens%20Visuals." target="_blank" rel="noopener">WhatsApp Us Now</a>
+        <a class="btn-secondary" href="https://www.instagram.com/storylensvisuals?igsh=Z2dodTRiYXp2a3E3" target="_blank" rel="noopener">See Our Work</a>
+      </div>
+      <p class="cta-note">+91 95356 93961 · All of Bangalore · Respond within 2 hours</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <a class="footer-brand" href="#"><Story>Story</Story><span>Lens</span> Visuals</a>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#process">How It Works</a></li>
+      </ul>
+      <div class="social-links">
+        <!-- Instagram -->
+        <a class="social-link" href="https://www.instagram.com/storylensvisuals?igsh=Z2dodTRiYXp2a3E3" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <!-- Google Maps -->
+        <a class="social-link" href="https://maps.app.goo.gl/sZ6ouAFeRwwqcm5b6" target="_blank" rel="noopener" aria-label="Google Maps">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </a>
+        <!-- WhatsApp -->
+        <a class="social-link" href="https://wa.me/919535693961?text=Hi!%20I%27d%20like%20to%20book%20a%20shoot%20with%20StoryLens%20Visuals." target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+      <p class="footer-copy">© 2025 StoryLens Visuals · Bangalore</p>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a class="wa-float" href="https://wa.me/919535693961?text=Hi!%20I%27d%20like%20to%20book%20a%20shoot%20with%20StoryLens%20Visuals." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Nav scroll shrink
+    window.addEventListener('scroll', () => {
+      document.querySelector('nav').style.padding = window.scrollY > 50 ? '12px 60px' : '20px 60px';
+    });
+  </script>
+
+</body>
+</html>
